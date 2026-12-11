@@ -1,0 +1,48 @@
+---
+title: Voter Bundle
+description: Declare Symfony voter rules with a #[Grants] attribute on the method that decides them.
+template: splash
+hero:
+    tagline: Symfony voters whose rules are the methods that decide them. A <code>#[Grants]</code> attribute on the method, the subject from its parameter type, the rules compiled with the container.
+    actions:
+        - text: Get started
+          link: /getting-started/installation/
+          icon: right-arrow
+        - text: View on GitHub
+          link: https://github.com/silarhi/voter-bundle
+          icon: github
+          variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components'
+
+```bash
+composer require silarhi/voter-bundle
+```
+
+<CardGrid>
+    <Card title="One place per rule" icon="pencil">
+        No `supports()`, no `match ($attribute)`, no list of attributes and subjects to keep in sync: a
+        [`#[Grants]`](/guides/declaring-rules/) method decides each attribute.
+    </Card>
+    <Card title="Subjects per attribute" icon="list-format">
+        The type of `$subject` tells what each attribute votes on; any other subject [abstains](/guides/subjects/),
+        instead of reaching a method that cannot take it.
+    </Card>
+    <Card title="Context layers" icon="puzzle">
+        Abstract voters [deny before any rule](/guides/context-layers/), or hand the methods what they need (the
+        logged-in user, the active profile…) by type.
+    </Card>
+    <Card title="Compiled" icon="rocket">
+        The container reads the attributes [once](/concepts/compiled-rules/), and fails to build on a rule it cannot
+        honor, with a message that says what to change.
+    </Card>
+    <Card title="Static analysis aware" icon="magnifier">
+        [PHPStan](/guides/phpstan/) and [shipmonk/dead-code-detector](/guides/dead-code-detector/) keep the `#[Grants]`
+        methods, which only the voter calls.
+    </Card>
+    <Card title="Refactoring aware" icon="setting">
+        A [Rector set](/guides/rector/) keeps the dead-code set from deleting the `#[Grants]` methods or dropping their
+        parameters.
+    </Card>
+</CardGrid>

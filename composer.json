@@ -17,9 +17,11 @@
             "email": "guillaume@silarhi.fr"
         }
     ],
+    "homepage": "https://voter-bundle.silarhi.dev",
     "support": {
         "issues": "https://github.com/silarhi/voter-bundle/issues",
-        "source": "https://github.com/silarhi/voter-bundle"
+        "source": "https://github.com/silarhi/voter-bundle",
+        "docs": "https://voter-bundle.silarhi.dev"
     },
     "require": {
         "php": ">=8.2",

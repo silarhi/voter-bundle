@@ -30,6 +30,7 @@ src/
 ├── Voter/               # AbstractRuleVoter: supports*() from the rules, resolveContext(), calls the methods
 └── VoterBundle.php      # Registers RegisterRulesPass
 config/rector/           # dead-code.php: the Rector set (skips the originals, registers the Grants-aware rules)
+docs/                    # Documentation site (Starlight + @silarhi/docs-kit, own package.json), voter-bundle.silarhi.dev
 extension.neon           # The PHPStan extension, included by phpstan/extension-installer
 shipmonk.neon            # The shipmonk usage provider: applications include it by hand (it needs the detector)
 tests/                   # PHPUnit tests mirroring src/, Functional/ (TestKernel), Fixtures/ (models, voters),
@@ -117,9 +118,11 @@ Both implement `ExceptionInterface`.
 
 ## Documentation
 
-Update `README.md` (features, parameters, errors), this file (structure, architecture notes, exceptions) and
-`CHANGELOG.md` with every public API change. Changelog entries go in the top section titled with the next release
-(`[0.2.0] - Unreleased`), never a bare `[Unreleased]`.
+Document a change in `docs/`, never by growing the README: the site, https://voter-bundle.silarhi.dev, is built from
+`docs/` with `@silarhi/docs-kit` (`cd docs && pnpm install && pnpm build`, which checks every internal link). The README
+stays a landing page (pitch, features, requirements, installation, quick start, links to the docs pages). With every
+public API change, also update this file (structure, architecture notes, exceptions) and `CHANGELOG.md`. Changelog
+entries go in the top section titled with the next release (`[1.1.0] - Unreleased`), never a bare `[Unreleased]`.
 
 ## Releases
 

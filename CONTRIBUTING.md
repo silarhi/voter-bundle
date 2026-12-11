@@ -33,6 +33,21 @@ composer validate --strict
 composer normalize --dry-run
 ```
 
+## Documentation
+
+The site, [voter-bundle.silarhi.dev](https://voter-bundle.silarhi.dev), is built from [`docs/`](docs) with
+[@silarhi/docs-kit](https://github.com/silarhi/docs-kit): document a change there, in the same pull request, not in the
+README.
+
+```bash
+cd docs
+pnpm install
+pnpm dev # http://localhost:4321
+```
+
+`pnpm build` checks every internal link. Pull requests touching `docs/` build the site; it is published once merged
+into `main`.
+
 ## License
 
 By contributing, you agree that your contributions are released under the [MIT License](LICENSE).

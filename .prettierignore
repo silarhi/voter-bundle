@@ -1,2 +1,4 @@
 /coverage/
 pnpm-lock.yaml
+/docs/dist/
+/docs/.astro/

@@ -60,7 +60,8 @@ composer validate --strict && composer normalize --dry-run
   `VoterBundle.php` and `DependencyInjection/` free of those packages: applications without a kernel build the voters
   by hand
 - The `main` ruleset requires the `CI passed` job; coverage is published to the `badges` branch
-- pnpm only runs the git hooks (husky + lint-staged); its version is pinned by `packageManager` in `package.json`
+- pnpm runs the git hooks (husky + lint-staged) at the root and the docs site in `docs/` (its own lockfile); its
+  version is pinned by `packageManager` in each `package.json`
 
 ## Architecture Notes
 
@@ -122,7 +123,8 @@ Document a change in `docs/`, never by growing the README: the site, https://vot
 `docs/` with `@silarhi/docs-kit` (`cd docs && pnpm install && pnpm build`, which checks every internal link). The README
 stays a landing page (pitch, features, requirements, installation, quick start, links to the docs pages). With every
 public API change, also update this file (structure, architecture notes, exceptions) and `CHANGELOG.md`. Changelog
-entries go in the top section titled with the next release (`[1.1.0] - Unreleased`), never a bare `[Unreleased]`.
+entries go in the top section titled with the next release (`## [X.Y.Z] - Unreleased`, link
+`[X.Y.Z]: …/compare/vA.B.C...vX.Y.Z`), never a bare `[Unreleased]`.
 
 ## Releases
 
